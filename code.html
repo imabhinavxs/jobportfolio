@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEXUS_DEV // PRODUCT_DEVELOPER</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Geist:wght@400;500;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;family=Inter:wght@100..900&amp;family=Montserrat:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#201f1f",
+                        "on-primary-fixed-variant": "#004f54",
+                        "primary": "#dbfcff",
+                        "on-surface-variant": "#b9cacb",
+                        "surface-tint": "#00dbe9",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-dim": "#131313",
+                        "outline": "#849495",
+                        "background": "#0a0a0a",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary": "#313030",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary": "#003731",
+                        "primary-fixed": "#7df4ff",
+                        "on-background": "#e5e2e1",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-bright": "#3a3939",
+                        "tertiary": "#d1fff5",
+                        "surface-container-highest": "#353534",
+                        "on-error": "#690005",
+                        "error": "#ffb4ab",
+                        "on-surface": "#e5e2e1",
+                        "on-primary-container": "#006970",
+                        "tertiary-container": "#56f0da",
+                        "secondary": "#c8c6c5",
+                        "secondary-container": "#474746",
+                        "tertiary-fixed-dim": "#3cddc7",
+                        "outline-variant": "#3b494b",
+                        "on-tertiary-container": "#006b5f",
+                        "on-primary-fixed": "#002022",
+                        "inverse-surface": "#e5e2e1",
+                        "inverse-primary": "#006970",
+                        "primary-fixed-dim": "#00dbe9",
+                        "surface-variant": "#353534",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-tertiary-fixed-variant": "#005047",
+                        "on-tertiary-fixed": "#00201c",
+                        "on-primary": "#00363a",
+                        "surface-container-high": "#2a2a2a",
+                        "inverse-on-surface": "#313030",
+                        "surface": "#131313",
+                        "secondary-fixed": "#e5e2e1",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary-fixed": "#62fae3",
+                        "primary-container": "#00f0ff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "lg": "48px",
+                        "container-max": "1280px",
+                        "md": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Geist"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "display-xl-mobile": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "display-xl": ["Montserrat"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-xl-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-md": ["30px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "display-xl": ["72px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .cyan-glow {
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #e5e2e1;
+            overflow-x: hidden;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-background/80 dark:bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_30px_rgba(0,219,233,0.05)]">
+<div class="flex justify-between items-center px-gutter py-base max-w-container-max mx-auto h-16">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 0;">terminal</span>
+<span class="font-display-xl-mobile text-headline-md tracking-tighter text-primary-fixed-dim">NEXUS_DEV</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary-fixed transition-colors duration-300">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="mt-16 overflow-hidden">
+<!-- Hero Section -->
+<section class="min-h-[707px] flex flex-col justify-center px-gutter pt-xl pb-lg relative">
+<div class="absolute inset-0 pointer-events-none opacity-20">
+
+</div>
+<div class="reveal relative z-10 space-y-md">
+<div class="inline-block px-3 py-1 bg-primary-fixed-dim/10 border border-primary-fixed-dim/20 rounded-full">
+<span class="font-label-sm text-primary-fixed-dim uppercase tracking-[0.2em]">Available for MVPs</span>
+</div>
+<h1 class="font-display-xl-mobile text-display-xl-mobile text-on-background max-w-sm">
+                    From idea to live product. <span class="text-primary-container">Fast.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    I build high-performance digital products for founders and startups.
+                </p>
+<div class="flex flex-col gap-sm pt-base">
+<button class="bg-primary-container text-on-primary-container font-bold py-md px-lg rounded transition-all hover:scale-[1.02] active:scale-95 cyan-glow">
+                        See my work
+                    </button>
+<button class="border border-primary-container text-primary-container font-bold py-md px-lg rounded transition-all hover:bg-primary-container/10">
+                        Get in touch
+                    </button>
+</div>
+</div>
+</section>
+<!-- Projects Grid -->
+<section class="px-gutter py-xl space-y-lg">
+<div class="reveal">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-sm">Selected Deployments</h2>
+<div class="h-px w-full bg-white/10"></div>
+</div>
+<!-- Flagship Project: DingDing -->
+<div class="reveal glass p-gutter rounded-xl relative group overflow-hidden border-primary-fixed-dim/30">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/5 to-transparent pointer-events-none"></div>
+<div class="relative z-10 flex flex-col gap-md">
+<div class="aspect-video w-full rounded-lg overflow-hidden glass mb-md">
+<img class="w-full h-full object-cover" data-alt="A futuristic, high-tech interface showcasing voice AI waveforms and sales analytics on a dark, sleek glass panel. The design features a vibrant electric cyan color scheme with glowing data visualizations, set against a deep black, minimalist tech background. Soft light diffraction effects and a premium digital aesthetic highlight the advanced AI nature of the sales tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXevAJqgN3QFvRTfPxTfOqAz71ZqSGGY69fx6eZR9Dubs5Huc7LXudaUyCdJhWrrm4Bo2dIWDH8R7gdr4aWvRPeZqt0xJQRbXjZQ5MtytfCyZCqcPKw-Kxw3PgtBjyGAsCO7uPirk_97M6pD46giZbydAIBdVVhmMarG14k7H1QvJcFNJeDd5z_kpsxfYuYqLKQQLbVqLANKv-alwLpWdW5aPSBt3C2JKTljMa4SVbp8Bjt0Sjfgtdmm02bry5vPwCwTNZQue0Qu1b"/>
+</div>
+<div class="space-y-xs">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md text-primary-fixed-dim">DingDing</h3>
+<span class="font-label-sm text-primary-fixed-dim bg-primary-fixed-dim/10 px-2 py-1 rounded">FLAGSHIP</span>
+</div>
+<p class="font-label-sm text-label-sm text-outline uppercase">Voice AI for Sales</p>
+</div>
+<p class="font-body-md text-on-surface-variant">Automated cold calling at scale powered by low-latency LLMs.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded text-on-surface">Next.js</span>
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded text-on-surface">Python</span>
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded text-on-surface">OpenAI</span>
+</div>
+</div>
+</div>
+<!-- Grid for other projects -->
+<div class="grid grid-cols-1 gap-md">
+<!-- Elevnrooms -->
+<div class="reveal glass p-md rounded-xl space-y-md">
+<div class="aspect-square w-full rounded glass overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist architectural photograph of a luxury modern room with large windows, styled with a high-end digital overlay. The image has a clean dark aesthetic with electric cyan UI elements indicating property booking details. The atmosphere is sophisticated, featuring soft shadows and a pristine, architectural focus on premium real estate design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrj-QfcLj4G0D4XTghEiwH3K1Z6ArqRY7g6ZI_7x26pccR7S0vW-5iNs1oA9VF_SctUBykau7Lwt37kyEbKIQceo2_CclSIVN7c1f4AaxJ0Xbl6W_GzPXoTFzCYQAKRlK_2SnQKHVAR3rWlDjRMYEU0FjLd5vkoYybXx1amZbylP6ZD0d3KzRx2hcZOsm9K7S4AivZMePUDhtemKR38WATngCEWf8P_R_wUojQMcvh2tURQDPmAnBMIKBuNM28Hjkjs2e-ku-4rCWt"/>
+</div>
+<div class="space-y-xs">
+<h4 class="font-headline-md text-headline-md">Elevnrooms</h4>
+<p class="font-label-sm text-label-sm text-outline uppercase">Real Estate Marketplace</p>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Modern property booking platform for nomadic entrepreneurs.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded">React Native</span>
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded">Node.js</span>
+</div>
+</div>
+<!-- Furhood -->
+<div class="reveal glass p-md rounded-xl space-y-md">
+<div class="aspect-square w-full rounded glass overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A premium pet care mobile application interface presented in a dark, sleek digital mockup. The image features high-quality photography of pets integrated into a minimalist UI with vibrant electric cyan accent buttons and soft glassmorphism panels. The lighting is modern and high-contrast, emphasizing a tech-forward solution for pet owners." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdVMTTpcCn-y9HnBF6rdA4_Rqg1VZsnq5H9APntYjGSqPpMiRDbvM0R80EtUCA66mR1XRwYwTyST9j4rxPOU1Oj9_l0zWKjspXIwYs2wYHEIZj4ETFUU1VJCqAnGswAiCJRbd5o57CC3eHxdkXpnI1nkS60TQHV9cHSoKhGG3K-ET-O98ZRYAZmPxXJIgjEEoqVMEmatfZtiHtYaJ68-JEr6TsVwbakj_rc2W4YabGPYOI1Pk1ovI_AuUHVYj_ydALUL8Y8S_M1rhi"/>
+</div>
+<div class="space-y-xs">
+<h4 class="font-headline-md text-headline-md">Furhood</h4>
+<p class="font-label-sm text-label-sm text-outline uppercase">Pet Care Platform</p>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Connecting pet owners with verified sitters in real-time.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded">Flutter</span>
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded">Firebase</span>
+</div>
+</div>
+<!-- Dincharya -->
+<div class="reveal glass p-md rounded-xl space-y-md">
+<div class="aspect-square w-full rounded glass overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A minimalist habit tracking mobile app interface with a zen-like, dark aesthetic. The UI uses clean typography and thin electric cyan lines to track daily progress against a deep charcoal background. The visual style is exceptionally organized and calm, showcasing abstract habit completion icons in a high-end digital design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdoaba8BmASBc1FGwPEX6QYpHrK8ouswUhMZ0DQGwHFJyoW13FkHTo5V72dzvejgjTNzUsqkfE1BU08O0Cdrak3Nwq9DdY27p5u-R03d6ZhRca8XCIRuBPRizCLH4hUWyGeJZLGYhH71cdVctJ0THnOzYNY1wLBps-3iqi6QHEUEIKJQ1a9rtTgX0BbDqLiI26hK5ZJeI9-UMVDzDpjRBvAKV_oL9lo0Lrw78QVkkCag3-cxKaINX8Rk115JXfDBn2WgOWs6PT_ELj"/>
+</div>
+<div class="space-y-xs">
+<h4 class="font-headline-md text-headline-md">Dincharya</h4>
+<p class="font-label-sm text-label-sm text-outline uppercase">Habit Tracker</p>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Minimalist daily routine app for peak cognitive performance.</p>
+<div class="flex flex-wrap gap-xs">
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded">SwiftUI</span>
+<span class="font-label-sm text-[10px] bg-surface-container-highest px-2 py-1 rounded">Supabase</span>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="px-gutter py-xl bg-surface-container-lowest/50">
+<div class="reveal flex flex-col gap-lg">
+<div class="space-y-md">
+<h2 class="font-label-sm text-label-sm text-primary-fixed-dim uppercase tracking-widest">About the Dev</h2>
+<p class="font-headline-md text-headline-md leading-tight text-on-surface">
+                        I am a solo product developer specializing in rapid prototyping and MVP builds.
+                    </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        I bridge the gap between abstract ideas and scalable code. Every project is an exercise in technical precision and speed.
+                    </p>
+</div>
+<div class="relative h-64 w-full glass rounded-xl flex items-center justify-center overflow-hidden">
+
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-32 h-32 border-2 border-primary-fixed-dim/20 rounded-full animate-ping"></div>
+<div class="absolute w-16 h-16 border border-primary-fixed-dim/50 rounded-lg rotate-45 animate-pulse"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Grid -->
+<section class="px-gutter py-xl">
+<div class="reveal mb-lg">
+<h2 class="font-label-sm text-label-sm text-outline uppercase tracking-widest mb-sm">Capabilities</h2>
+<div class="h-px w-full bg-white/10"></div>
+</div>
+<div class="grid grid-cols-1 gap-sm">
+<div class="reveal glass p-md rounded flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary-fixed-dim">strategy</span>
+<span class="font-body-lg text-on-surface">Product Management</span>
+</div>
+<div class="reveal glass p-md rounded flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary-fixed-dim">rocket_launch</span>
+<span class="font-body-lg text-on-surface">MVP Builder</span>
+</div>
+<div class="reveal glass p-md rounded flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary-fixed-dim">psychology</span>
+<span class="font-body-lg text-on-surface">Problem Solving</span>
+</div>
+<div class="reveal glass p-md rounded flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary-fixed-dim">devices</span>
+<span class="font-body-lg text-on-surface">Mobile &amp; Web Apps</span>
+</div>
+<div class="reveal glass p-md rounded flex items-center gap-md hover:bg-white/5 transition-all">
+<span class="material-symbols-outlined text-primary-fixed-dim">precision_manufacturing</span>
+<span class="font-body-lg text-on-surface">AI Operator</span>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="px-gutter py-xl text-center space-y-lg relative">
+<div class="absolute inset-0 bg-primary-container/5 blur-[120px] rounded-full translate-y-20"></div>
+<div class="reveal space-y-md relative z-10">
+<h2 class="font-display-xl-mobile text-headline-lg text-on-surface max-w-xs mx-auto">
+                    Let's build something <span class="text-primary-container italic">legendary.</span>
+</h2>
+<div class="flex flex-col gap-sm pt-md">
+<a class="bg-primary-container text-on-primary-container font-bold py-md px-lg rounded flex items-center justify-center gap-base transition-all active:scale-95" href="mailto:hello@nexusdev.io">
+<span class="material-symbols-outlined">mail</span>
+                        Email Me
+                    </a>
+<a class="border border-outline-variant text-on-surface font-bold py-md px-lg rounded flex items-center justify-center gap-base transition-all hover:bg-white/5 active:scale-95" href="#">
+<span class="material-symbols-outlined">chat</span>
+                        WhatsApp
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest py-xl border-t border-white/5">
+<div class="flex flex-col items-center justify-center gap-md max-w-container-max mx-auto px-gutter">
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface">NEXUS_DEV</div>
+<p class="font-label-sm text-label-sm text-outline text-center">© 2024 NEXUS_DEV // BUILT_FOR_SPEED</p>
+<div class="flex gap-md">
+<a class="text-outline hover:text-primary-fixed-dim transition-all text-xs font-label-sm" href="#">GitHub</a>
+<a class="text-outline hover:text-primary-fixed-dim transition-all text-xs font-label-sm" href="#">LinkedIn</a>
+<a class="text-outline hover:text-primary-fixed-dim transition-all text-xs font-label-sm" href="#">Twitter</a>
+</div>
+</div>
+</footer>
+<script>
+        // Scroll Reveal Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Micro-interactions for glass cards
+        document.querySelectorAll('.glass').forEach(card => {
+            card.addEventListener('touchstart', () => {
+                card.style.transform = 'scale(0.98)';
+                card.style.transition = 'transform 0.2s ease';
+            });
+            card.addEventListener('touchend', () => {
+                card.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body></html>
