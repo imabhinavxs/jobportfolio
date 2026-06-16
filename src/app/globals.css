@@ -11,6 +11,10 @@
     @apply bg-background text-on-background antialiased;
   }
 
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
   ::selection {
     @apply bg-accent/30 text-white;
   }

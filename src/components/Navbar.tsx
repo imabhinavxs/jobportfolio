@@ -1,17 +1,38 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks, contact } from "@/lib/data";
 
+const HEADER_OFFSET = 72;
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
   const handleNavClick = (href: string) => {
     setMobileOpen(false);
-    const el = document.querySelector(href);
-    el?.scrollIntoView({ behavior: "smooth" });
+
+    // Wait for drawer close so scroll isn't blocked on mobile
+    window.setTimeout(() => {
+      const el = document.querySelector(href);
+      if (!el) return;
+
+      const top =
+        el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+      window.scrollTo({ top, behavior: "smooth" });
+    }, 150);
   };
 
   return (
@@ -21,6 +42,7 @@ export default function Navbar() {
           href="#"
           onClick={(e) => {
             e.preventDefault();
+            setMobileOpen(false);
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
           className="font-display text-lg font-bold tracking-tight text-on-surface sm:text-xl"
@@ -53,8 +75,9 @@ export default function Navbar() {
         <button
           type="button"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="text-on-surface-variant transition-colors hover:text-accent lg:hidden"
-          onClick={() => setMobileOpen(!mobileOpen)}
+          aria-expanded={mobileOpen}
+          className="relative z-[60] text-on-surface-variant transition-colors hover:text-accent lg:hidden"
+          onClick={() => setMobileOpen((open) => !open)}
         >
           {mobileOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -62,35 +85,46 @@ export default function Navbar() {
 
       <AnimatePresence>
         {mobileOpen && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-white/5 bg-background/95 backdrop-blur-xl lg:hidden"
-          >
-            <div className="flex flex-col gap-1 px-5 py-4">
-              {navLinks.map((link) => (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close menu"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 top-16 z-40 bg-black/50 lg:hidden"
+              onClick={() => setMobileOpen(false)}
+            />
+
+            <motion.nav
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-50 border-t border-white/5 bg-background lg:hidden"
+            >
+              <div className="flex flex-col gap-1 px-5 py-4">
+                {navLinks.map((link) => (
+                  <button
+                    key={link.href}
+                    type="button"
+                    onClick={() => handleNavClick(link.href)}
+                    className="w-full rounded-lg px-3 py-3 text-left text-base font-medium text-on-surface-variant transition-colors hover:bg-white/5 hover:text-accent active:bg-white/10"
+                  >
+                    {link.label}
+                  </button>
+                ))}
                 <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(link.href);
-                  }}
-                  className="rounded-lg px-3 py-3 text-base font-medium text-on-surface-variant transition-colors hover:bg-white/5 hover:text-accent"
+                  href={`mailto:${contact.email}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="mt-2 block rounded-lg bg-accent px-3 py-3 text-center text-base font-bold text-background active:opacity-90"
                 >
-                  {link.label}
+                  Hire Me
                 </a>
-              ))}
-              <a
-                href={`mailto:${contact.email}`}
-                className="mt-2 rounded-lg bg-accent px-3 py-3 text-center text-base font-bold text-background"
-              >
-                Hire Me
-              </a>
-            </div>
-          </motion.nav>
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </header>
