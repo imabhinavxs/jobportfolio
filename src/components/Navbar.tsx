@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { navLinks, contact } from "@/lib/data";
 
@@ -9,6 +9,17 @@ const HEADER_OFFSET = 72;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { scrollY } = useScroll();
+  const headerBg = useTransform(
+    scrollY,
+    [0, 80],
+    ["rgba(10, 10, 10, 0.85)", "rgba(10, 10, 10, 0.97)"]
+  );
+  const headerShadow = useTransform(
+    scrollY,
+    [0, 80],
+    ["0px 0px 0px rgba(0,0,0,0)", "0px 8px 32px rgba(0,0,0,0.4)"]
+  );
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -36,7 +47,10 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 z-50 w-full border-b border-white/5 bg-background/85 backdrop-blur-xl">
+    <motion.header
+      style={{ backgroundColor: headerBg, boxShadow: headerShadow }}
+      className="fixed top-0 z-50 w-full border-b border-white/5 backdrop-blur-xl"
+    >
       <div className="mx-auto flex h-16 max-w-container items-center justify-between px-5 sm:px-gutter">
         <a
           href="#"
@@ -52,24 +66,28 @@ export default function Navbar() {
 
         <nav className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) => (
-            <a
+            <motion.a
               key={link.href}
               href={link.href}
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick(link.href);
               }}
+              whileHover={{ y: -1 }}
+              transition={{ duration: 0.2 }}
               className="text-sm font-medium text-on-surface-variant transition-colors hover:text-accent"
             >
               {link.label}
-            </a>
+            </motion.a>
           ))}
-          <a
+          <motion.a
             href={`mailto:${contact.email}`}
-            className="rounded-lg bg-accent px-4 py-2 text-sm font-bold text-background transition-all hover:scale-[1.02] accent-glow"
+            whileHover={{ scale: 1.04, y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-bold text-background accent-glow"
           >
             Hire Me
-          </a>
+          </motion.a>
         </nav>
 
         <button
@@ -127,6 +145,6 @@ export default function Navbar() {
           </>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

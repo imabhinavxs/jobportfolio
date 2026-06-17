@@ -16,9 +16,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Abhinav — Startup Operator & Product Builder",
+  title: "Abhinav — Product Manager & Builder",
   description:
-    "I turn ideas into live products and real user feedback. 4 products launched, 1.5L+ orders processed, 400+ active users. Open to Founder's Office and early-stage operator roles.",
+    "I turn ideas into live products and real user feedback. 4 products launched, 1.5L+ orders processed, 400+ active users. Open to product management and high-impact product roles.",
 };
 
 export default function RootLayout({

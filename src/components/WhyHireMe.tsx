@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import {
   Brain,
   Users,
@@ -11,9 +10,9 @@ import {
   Compass,
   type LucideIcon,
 } from "lucide-react";
-import { fadeInUpTransition, viewportOnce } from "@/lib/motion";
 import { strengths } from "@/lib/data";
 import SectionHeader from "./SectionHeader";
+import { StaggerGrid, StaggerItem } from "./StaggerGrid";
 
 const iconMap: Record<string, LucideIcon> = {
   brain: Brain,
@@ -35,34 +34,32 @@ export default function WhyHireMe() {
         <SectionHeader
           label="Why Hire Me"
           title="What I bring to your organization"
-          description="Not a developer looking for a coding job. An operator who builds, ships, talks to users, and figures out what works."
+          description="A product person who builds, ships, talks to users, and figures out what works — not a developer looking for a coding job."
         />
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-          {strengths.map((strength, index) => {
+        <StaggerGrid
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5"
+          stagger={0.07}
+        >
+          {strengths.map((strength) => {
             const Icon = iconMap[strength.icon];
             return (
-              <motion.div
-                key={strength.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={viewportOnce}
-                transition={{ ...fadeInUpTransition, delay: index * 0.06 }}
-                className="glass glass-hover rounded-xl p-6 sm:p-7"
-              >
-                <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10">
-                  <Icon className="h-5 w-5 text-accent" />
+              <StaggerItem key={strength.title}>
+                <div className="glass glass-hover h-full rounded-xl p-6 sm:p-7">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-accent/10">
+                    <Icon className="h-5 w-5 text-accent" />
+                  </div>
+                  <h3 className="font-display text-base font-semibold text-on-surface sm:text-lg">
+                    {strength.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                    {strength.description}
+                  </p>
                 </div>
-                <h3 className="font-display text-base font-semibold text-on-surface sm:text-lg">
-                  {strength.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
-                  {strength.description}
-                </p>
-              </motion.div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );

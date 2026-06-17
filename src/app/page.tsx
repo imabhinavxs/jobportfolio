@@ -4,7 +4,7 @@ import Impact from "@/components/Impact";
 import Projects from "@/components/Projects";
 import Journey from "@/components/Journey";
 import WhyHireMe from "@/components/WhyHireMe";
-import FoundersOfficeFit from "@/components/FoundersOfficeFit";
+import RoleFit from "@/components/RoleFit";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -18,7 +18,7 @@ export default function Home() {
         <Projects />
         <Journey />
         <WhyHireMe />
-        <FoundersOfficeFit />
+        <RoleFit />
         <Contact />
       </main>
       <Footer />

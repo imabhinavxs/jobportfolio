@@ -38,7 +38,7 @@ export const projects: Project[] = [
       "Office workers in Gurgaon wanted affordable, homestyle meals — but existing apps were expensive, impersonal, and slow to serve hyperlocal demand.",
     solution:
       "Built and operated a full food delivery platform connecting home cooks with nearby customers. Owned product, operations, user acquisition, and day-to-day execution.",
-    role: "Founder-operator — product, growth, ops, customer support, and QA. Ran the entire loop from cook onboarding to order fulfillment.",
+    role: "Product lead — owned roadmap, growth, ops, customer support, and QA. Ran the entire loop from cook onboarding to order fulfillment.",
     outcome: [
       "1.5L+ orders delivered",
       "400–500 monthly active users",
@@ -71,7 +71,7 @@ export const projects: Project[] = [
       "Property brokers in Gurgaon needed a steady stream of qualified rental leads — but paid ads were expensive and most listing sites diluted intent.",
     solution:
       "Launched a focused rental discovery platform that captures high-intent leads and routes them directly to brokers. Drove traffic through organic channels where renters already search.",
-    role: "Solo builder & growth operator — product design, landing pages, lead capture flow, and distribution via Reddit and Facebook communities.",
+    role: "Product & growth — product design, landing pages, lead capture flow, and distribution via Reddit and Facebook communities.",
     outcome: [
       "Live lead-gen funnel serving Gurgaon brokers",
       "Organic traffic from Reddit & Facebook",
@@ -119,7 +119,7 @@ export const projects: Project[] = [
     outcome: [
       "Daily use across all active projects",
       "Reduced missed follow-ups and context loss",
-      "Proof of building tools to solve my own operator problems",
+      "Proof of building tools to solve real workflow problems",
     ],
     learned:
       "The best internal tools come from your own pain. If you need it to operate, build it — dogfood everything.",
@@ -158,20 +158,20 @@ export const journey: JourneyMilestone[] = [
     title: "DingDing — Live Operations",
     description:
       "Launched and operated a live food delivery platform. Acquired users, managed supply (home cooks), processed 1.5L+ orders, handled customer issues, and iterated based on real feedback every day.",
-    highlight: "Operator experience",
+    highlight: "Hands-on product work",
   },
   {
     period: "2025 – 2026",
     title: "AI-Powered Execution",
     description:
-      "Adopted AI tools (Cursor, Claude, ChatGPT) to compress build cycles from weeks to days. Shipped multiple MVPs solo — proving that one operator with the right tools can move like a small team.",
+      "Adopted AI tools (Cursor, Claude, ChatGPT) to compress build cycles from weeks to days. Shipped multiple MVPs — proving that one person with the right tools can move like a small team.",
     highlight: "10x speed",
   },
   {
     period: "Now",
-    title: "Ready for Founder's Office",
+    title: "Ready for Product Roles",
     description:
-      "Looking to bring this execution muscle to an early-stage startup — helping founders go from zero to one, wearing whatever hat the company needs.",
+      "Looking to bring hands-on product experience to a team building something meaningful — owning problems, talking to users, and shipping what matters.",
     highlight: "Next chapter",
   },
 ];
@@ -205,7 +205,7 @@ export const strengths: Strength[] = [
     icon: "sparkles",
     title: "AI-Powered MVPs",
     description:
-      "Cursor, Claude, ChatGPT, Supabase, Firebase — I use modern tools to build and operate at startup speed with minimal overhead.",
+      "Cursor, Claude, ChatGPT, Supabase, Firebase — I use modern tools to prototype, validate, and ship without waiting on long build cycles.",
   },
   {
     icon: "shield",
@@ -221,9 +221,9 @@ export const strengths: Strength[] = [
   },
   {
     icon: "compass",
-    title: "Startup Adaptability",
+    title: "Cross-Functional Execution",
     description:
-      "I've worn every hat — product, growth, ops, support, QA. Early-stage means ambiguity, and I thrive in it.",
+      "I've worked across product, growth, support, and QA. I thrive where the work is ambiguous and the impact is real.",
   },
 ];
 
@@ -233,35 +233,35 @@ export interface RoleFit {
   mappings: string[];
 }
 
-export const foundersOfficeFit: RoleFit[] = [
+export const roleFit: RoleFit[] = [
   {
-    role: "Founder's Office",
+    role: "Product Management",
     description:
-      "I've already operated like a founder's right hand — running live ops, making daily decisions, and executing across functions without waiting for instructions.",
+      "I define problems, prioritize ruthlessly, and ship products that solve real user needs — backed by live products, real users, and measurable outcomes.",
     mappings: [
-      "Owned end-to-end execution on DingDing",
-      "Made product & ops decisions daily",
-      "Direct founder-level ownership of outcomes",
+      "Owned product end-to-end on DingDing",
+      "Ran user research through daily customer conversations",
+      "Iterated based on retention, not vanity metrics",
     ],
   },
   {
-    role: "Startup Generalist",
+    role: "Associate / APM Roles",
     description:
-      "I don't fit in one box. I've done product, growth, customer support, QA, and distribution — whatever the startup needed to move forward.",
+      "Strong foundation in QA, user empathy, and hands-on building. I don't just write specs — I prototype, test, and understand what it takes to ship.",
     mappings: [
-      "Built 4 live products across different verticals",
-      "Ran organic distribution on Reddit & Facebook",
-      "Handled payments, support, and supply ops",
+      "QA background with a quality-first mindset",
+      "Built and shipped 4 live products independently",
+      "Comfortable with ambiguity and fast learning curves",
     ],
   },
   {
-    role: "Product Operations",
+    role: "Product Operations & Growth",
     description:
-      "I understand the full product lifecycle — from user research and MVP scoping to launch, monitoring, and iteration based on real usage data.",
+      "I understand the full product lifecycle — from scoping and launch to distribution, monitoring, and iteration based on real usage data.",
     mappings: [
-      "QA background → rigorous testing discipline",
       "Processed 1.5L+ real transactions",
-      "Built internal tools for my own operations",
+      "Generated 1000+ leads through organic channels",
+      "Built internal tools to improve my own workflows",
     ],
   },
 ];
@@ -271,7 +271,7 @@ export const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#journey", label: "Journey" },
   { href: "#why-me", label: "Why Me" },
-  { href: "#fit", label: "Fit" },
+  { href: "#fit", label: "Roles" },
   { href: "#contact", label: "Contact" },
 ];
 

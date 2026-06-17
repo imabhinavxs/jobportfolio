@@ -3,9 +3,10 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { fadeInUpTransition, viewportOnce } from "@/lib/motion";
+import { fadeInUpTransition, useMotionSafe } from "@/lib/motion";
 import { projects, type Project } from "@/lib/data";
 import SectionHeader from "./SectionHeader";
+import { StaggerGrid, StaggerItemStatic } from "./StaggerGrid";
 
 function CaseStudyField({
   label,
@@ -36,14 +37,19 @@ function ProjectImage({
   const useContain = project.imageFit === "contain";
 
   return (
-    <div
-      className={
-        isFeatured
-          ? "relative w-full shrink-0 overflow-hidden bg-[#0c0c0c] aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[22rem] xl:h-[24rem]"
-          : "relative aspect-video w-full shrink-0 overflow-hidden bg-surface-container"
-      }
-    >
-      <Image
+        <div
+          className={
+            isFeatured
+              ? "relative w-full shrink-0 overflow-hidden bg-[#0c0c0c] aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[22rem] xl:h-[24rem]"
+              : "relative aspect-video w-full shrink-0 overflow-hidden bg-surface-container"
+          }
+        >
+          <motion.div
+            className="absolute inset-0"
+            whileHover={{ scale: 1.04 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Image
         src={project.image}
         alt={project.imageAlt}
         fill
@@ -52,12 +58,13 @@ function ProjectImage({
             ? "object-contain object-left-top p-0 sm:object-top lg:p-1"
             : "object-cover object-center"
         }
-        sizes={
-          isFeatured
-            ? "(max-width: 1024px) 100vw, 42vw"
-            : "(max-width: 768px) 100vw, 50vw"
-        }
-      />
+            sizes={
+              isFeatured
+                ? "(max-width: 1024px) 100vw, 42vw"
+                : "(max-width: 768px) 100vw, 50vw"
+            }
+          />
+          </motion.div>
       <div
         className={`pointer-events-none absolute inset-0 ${
           isFeatured
@@ -76,17 +83,17 @@ function ProjectImage({
 
 function ProjectCaseStudy({ project }: { project: Project }) {
   const isFeatured = project.featured;
+  const { transition } = useMotionSafe();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={viewportOnce}
-      transition={fadeInUpTransition}
-      className={`case-study group overflow-hidden rounded-2xl ${
-        isFeatured ? "lg:col-span-2" : ""
-      }`}
-    >
+    <StaggerItemStatic>
+      <motion.article
+        whileHover={{ y: -6 }}
+        transition={fadeInUpTransition}
+        className={`case-study group overflow-hidden rounded-2xl ${
+          isFeatured ? "lg:col-span-2" : ""
+        }`}
+      >
       <div
         className={`grid grid-cols-1 ${
           isFeatured
@@ -138,21 +145,25 @@ function ProjectCaseStudy({ project }: { project: Project }) {
 
           <div className="flex flex-wrap gap-2 pt-1">
             {project.links.map((link) => (
-              <a
+              <motion.a
                 key={link.url}
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 px-4 py-2 text-xs font-semibold text-accent transition-all hover:border-accent/50 hover:bg-accent/10 sm:text-sm"
+                whileHover={{ scale: 1.03, x: 2 }}
+                whileTap={{ scale: 0.97 }}
+                transition={transition}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-accent/30 px-4 py-2 text-xs font-semibold text-accent transition-colors hover:border-accent/50 hover:bg-accent/10 sm:text-sm"
               >
                 {link.label}
                 <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
       </div>
-    </motion.article>
+      </motion.article>
+    </StaggerItemStatic>
   );
 }
 
@@ -166,11 +177,14 @@ export default function Projects() {
           description="Each project follows the same arc: identify a real problem, ship fast, talk to users, and learn what actually works."
         />
 
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10">
+        <StaggerGrid
+          className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-10"
+          stagger={0.12}
+        >
           {projects.map((project) => (
             <ProjectCaseStudy key={project.id} project={project} />
           ))}
-        </div>
+        </StaggerGrid>
       </div>
     </section>
   );
