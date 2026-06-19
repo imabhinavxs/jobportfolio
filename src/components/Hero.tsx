@@ -54,7 +54,7 @@ export default function Hero() {
               className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-on-background sm:text-5xl md:text-6xl lg:text-[4.25rem]"
             >
               Product Builder.{" "}
-              <span className="text-accent">User-First Thinker.</span>{" "}
+              <span className="text-accent">Operator.</span>{" "}
               Problem Solver.
             </motion.h1>
 
@@ -64,8 +64,8 @@ export default function Hero() {
               className="max-w-xl text-base leading-relaxed text-on-surface-variant sm:text-lg md:text-xl"
             >
               I turn ideas into live products and real user feedback. I define
-              problems, ship fast, talk to users, and iterate — using modern
-              tools to move quickly from concept to impact.
+              problems, ship fast, talk to users, and iterate — whether the hat
+              is product, operations, or strategy.
             </motion.p>
 
             <motion.div

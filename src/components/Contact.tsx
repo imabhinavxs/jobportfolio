@@ -51,9 +51,8 @@ export default function Contact() {
             transition={transition}
             className="mt-5 text-base leading-relaxed text-on-surface-variant sm:text-lg"
           >
-            Looking for a product role where I can own outcomes, understand
-            users deeply, and ship what matters? I&apos;d love to hear from
-            you.
+            Building something and need someone who can think in products,
+            execute fast, and own outcomes? I&apos;d love to hear from you.
           </motion.p>
 
           <motion.div

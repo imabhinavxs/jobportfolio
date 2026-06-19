@@ -12,7 +12,7 @@ export default function Footer() {
             Abhinav
           </div>
           <p className="text-center text-sm text-on-surface-variant">
-            Product · Builder · Gurugram
+            Product · Operator · Builder
           </p>
           <a
             href={`mailto:${contact.email}`}

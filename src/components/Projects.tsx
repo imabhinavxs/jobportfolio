@@ -37,38 +37,38 @@ function ProjectImage({
   const useContain = project.imageFit === "contain";
 
   return (
-        <div
+    <div
+      className={
+        isFeatured
+          ? "relative w-full shrink-0 overflow-hidden bg-[#0c0c0c] aspect-[16/10] sm:aspect-[16/9] lg:aspect-[21/9]"
+          : "relative aspect-video w-full shrink-0 overflow-hidden bg-surface-container"
+      }
+    >
+      <motion.div
+        className="absolute inset-0"
+        whileHover={{ scale: 1.03 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <Image
+          src={project.image}
+          alt={project.imageAlt}
+          fill
           className={
-            isFeatured
-              ? "relative w-full shrink-0 overflow-hidden bg-[#0c0c0c] aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-[22rem] xl:h-[24rem]"
-              : "relative aspect-video w-full shrink-0 overflow-hidden bg-surface-container"
+            useContain
+              ? "object-contain object-center p-2 sm:p-3 lg:p-4"
+              : "object-cover object-center"
           }
-        >
-          <motion.div
-            className="absolute inset-0"
-            whileHover={{ scale: 1.04 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <Image
-        src={project.image}
-        alt={project.imageAlt}
-        fill
-        className={
-          useContain
-            ? "object-contain object-left-top p-0 sm:object-top lg:p-1"
-            : "object-cover object-center"
-        }
-            sizes={
-              isFeatured
-                ? "(max-width: 1024px) 100vw, 42vw"
-                : "(max-width: 768px) 100vw, 50vw"
-            }
-          />
-          </motion.div>
+          sizes={
+            isFeatured
+              ? "(max-width: 1024px) 100vw, 1280px"
+              : "(max-width: 768px) 100vw, 50vw"
+          }
+        />
+      </motion.div>
       <div
         className={`pointer-events-none absolute inset-0 ${
           isFeatured
-            ? "bg-gradient-to-t from-background/70 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-background/40"
+            ? "bg-gradient-to-t from-background/60 via-transparent to-transparent"
             : "bg-gradient-to-t from-background/50 via-transparent to-transparent"
         }`}
       />
@@ -94,18 +94,12 @@ function ProjectCaseStudy({ project }: { project: Project }) {
           isFeatured ? "lg:col-span-2" : ""
         }`}
       >
-      <div
-        className={`grid grid-cols-1 ${
-          isFeatured
-            ? "lg:grid-cols-[minmax(0,42%)_minmax(0,1fr)] lg:items-start"
-            : ""
-        }`}
-      >
+      <div className="grid grid-cols-1">
         <ProjectImage project={project} isFeatured={!!isFeatured} />
 
         <div
-          className={`flex flex-col gap-4 p-5 sm:gap-5 sm:p-7 lg:gap-5 lg:p-8 ${
-            isFeatured ? "lg:min-h-0" : ""
+          className={`flex flex-col gap-4 p-5 sm:gap-5 sm:p-7 lg:gap-5 ${
+            isFeatured ? "lg:p-8 lg:pt-6" : "lg:p-8"
           }`}
         >
           <div>

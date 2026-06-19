@@ -34,7 +34,7 @@ export default function WhyHireMe() {
         <SectionHeader
           label="Why Hire Me"
           title="What I bring to your organization"
-          description="A product person who builds, ships, talks to users, and figures out what works — not a developer looking for a coding job."
+          description="A builder and operator who ships, talks to users, and figures out what works — not a developer looking for a coding job."
         />
 
         <StaggerGrid

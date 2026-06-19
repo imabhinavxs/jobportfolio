@@ -12,8 +12,8 @@ export default function RoleFit() {
       <div className="mx-auto max-w-container">
         <SectionHeader
           label="Where I Fit"
-          title="Built for product teams"
-          description="My experience maps to roles where you need someone who understands users, ships fast, and owns outcomes end to end."
+          title="High-impact roles I thrive in"
+          description="Whether you're hiring for product, operations, or a founder's office — I bring the same thing: execution, user understanding, and real ownership."
           align="center"
         />
 

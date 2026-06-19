@@ -169,9 +169,9 @@ export const journey: JourneyMilestone[] = [
   },
   {
     period: "Now",
-    title: "Ready for Product Roles",
+    title: "What's Next",
     description:
-      "Looking to bring hands-on product experience to a team building something meaningful — owning problems, talking to users, and shipping what matters.",
+      "Ready to bring hands-on experience to a team building something meaningful — owning problems, talking to users, and shipping what matters, wherever the role takes me.",
     highlight: "Next chapter",
   },
 ];
@@ -245,23 +245,23 @@ export const roleFit: RoleFit[] = [
     ],
   },
   {
-    role: "Associate / APM Roles",
+    role: "Founder's Office",
     description:
-      "Strong foundation in QA, user empathy, and hands-on building. I don't just write specs — I prototype, test, and understand what it takes to ship.",
+      "I've operated as a founder's right hand — making daily decisions, running live ops, and executing across functions without waiting for a playbook.",
     mappings: [
-      "QA background with a quality-first mindset",
-      "Built and shipped 4 live products independently",
-      "Comfortable with ambiguity and fast learning curves",
+      "Processed 1.5L+ orders and managed day-to-day operations",
+      "Made product, growth, and ops decisions independently",
+      "Comfortable with ambiguity and wearing multiple hats",
     ],
   },
   {
-    role: "Product Operations & Growth",
+    role: "Operations & Growth",
     description:
-      "I understand the full product lifecycle — from scoping and launch to distribution, monitoring, and iteration based on real usage data.",
+      "I understand the full loop — from scoping and launch to distribution, monitoring, and iteration based on what users actually do.",
     mappings: [
-      "Processed 1.5L+ real transactions",
       "Generated 1000+ leads through organic channels",
-      "Built internal tools to improve my own workflows",
+      "Built 4 live products across different verticals",
+      "QA background with a rigorous testing discipline",
     ],
   },
 ];
@@ -271,7 +271,7 @@ export const navLinks = [
   { href: "#projects", label: "Projects" },
   { href: "#journey", label: "Journey" },
   { href: "#why-me", label: "Why Me" },
-  { href: "#fit", label: "Roles" },
+  { href: "#fit", label: "Fit" },
   { href: "#contact", label: "Contact" },
 ];
 
