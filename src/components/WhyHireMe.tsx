@@ -1,13 +1,12 @@
 "use client";
 
 import {
-  Brain,
-  Users,
+  Bug,
+  ClipboardList,
   Zap,
-  Sparkles,
+  Bot,
   Shield,
-  MessageCircle,
-  Compass,
+  Search,
   type LucideIcon,
 } from "lucide-react";
 import { strengths } from "@/lib/data";
@@ -15,13 +14,12 @@ import SectionHeader from "./SectionHeader";
 import { StaggerGrid, StaggerItem } from "./StaggerGrid";
 
 const iconMap: Record<string, LucideIcon> = {
-  brain: Brain,
-  users: Users,
+  bug: Bug,
+  clipboard: ClipboardList,
   zap: Zap,
-  sparkles: Sparkles,
+  bot: Bot,
   shield: Shield,
-  message: MessageCircle,
-  compass: Compass,
+  search: Search,
 };
 
 export default function WhyHireMe() {
@@ -33,8 +31,8 @@ export default function WhyHireMe() {
       <div className="mx-auto max-w-container">
         <SectionHeader
           label="Why Hire Me"
-          title="What I bring to your organization"
-          description="A builder and operator who ships, talks to users, and figures out what works — not a developer looking for a coding job."
+          title="What I bring to your QA team"
+          description="Not just a tester who follows scripts — someone who thinks like a user, hunts edge cases, and cares about what ships to production."
         />
 
         <StaggerGrid

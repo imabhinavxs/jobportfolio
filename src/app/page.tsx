@@ -1,10 +1,10 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Impact from "@/components/Impact";
-import Projects from "@/components/Projects";
-import Journey from "@/components/Journey";
+import Experience from "@/components/Experience";
+import Skills from "@/components/Skills";
+import Education from "@/components/Education";
 import WhyHireMe from "@/components/WhyHireMe";
-import RoleFit from "@/components/RoleFit";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -15,10 +15,10 @@ export default function Home() {
       <main>
         <Hero />
         <Impact />
-        <Projects />
-        <Journey />
+        <Experience />
+        <Skills />
+        <Education />
         <WhyHireMe />
-        <RoleFit />
         <Contact />
       </main>
       <Footer />

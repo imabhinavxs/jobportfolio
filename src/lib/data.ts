@@ -1,282 +1,194 @@
-export interface ProjectLink {
-  label: string;
-  url: string;
-}
-
-export interface Project {
+export interface Experience {
   id: string;
   title: string;
-  subtitle: string;
-  problem: string;
-  solution: string;
-  role: string;
-  outcome: string[];
-  learned: string;
+  company: string;
+  period: string;
+  location: string;
+  highlights: string[];
   featured?: boolean;
-  image: string;
-  imageAlt: string;
-  /** How the screenshot fills its frame — use "contain" for full UI captures */
-  imageFit?: "cover" | "contain";
-  links: ProjectLink[];
 }
 
 export const impactMetrics = [
-  { value: "4", label: "Products Launched", detail: "From idea to live" },
-  { value: "1.5L+", label: "Orders Processed", detail: "DingDing, live ops" },
-  { value: "400+", label: "Active Users", detail: "Real retention" },
-  { value: "Live", label: "Revenue", detail: "Real transactions" },
-  { value: "1000+", label: "Leads Generated", detail: "Organic distribution" },
-  { value: "12+", label: "Experiments Run", detail: "Tested & iterated" },
+  { value: "1,200+", label: "Bugs Identified", detail: "Across all testing cycles" },
+  { value: "100+", label: "Test Cases Written", detail: "Regression & integration suites" },
+  { value: "1.5", label: "Years Experience", detail: "Manual & automation QA" },
+  { value: "30%", label: "Time Saved", detail: "Via automation suites" },
+  { value: "1L+", label: "Orders Tested", detail: "Live production scale" },
+  { value: "25%", label: "Coverage Increase", detail: "API & integration testing" },
 ];
 
-export const projects: Project[] = [
+export const experience: Experience[] = [
   {
-    id: "dingding",
-    title: "DingDing",
-    subtitle: "Hyperlocal homestyle food delivery",
-    problem:
-      "Office workers in Gurgaon wanted affordable, homestyle meals — but existing apps were expensive, impersonal, and slow to serve hyperlocal demand.",
-    solution:
-      "Built and operated a full food delivery platform connecting home cooks with nearby customers. Owned product, operations, user acquisition, and day-to-day execution.",
-    role: "Product lead — owned roadmap, growth, ops, customer support, and QA. Ran the entire loop from cook onboarding to order fulfillment.",
-    outcome: [
-      "1.5L+ orders delivered",
-      "400–500 monthly active users",
-      "Live on Google Play & App Store",
-      "Real revenue through daily transactions",
-    ],
-    learned:
-      "Retention beats acquisition. Supply quality (cooks) matters more than features. Talking to users daily surfaces problems no dashboard will show you.",
+    id: "bento",
+    title: "QA Engineer",
+    company: "Bento Kaisaki Pvt Ltd (Freelance)",
+    period: "Jun 2025 – Jun 2026",
+    location: "Gurugram, IN",
     featured: true,
-    imageFit: "contain",
-    image:
-      "https://firebasestorage.googleapis.com/v0/b/dingding-40c71.firebasestorage.app/o/WhatsApp%20Image%202026-06-14%20at%2021.53.01.jpeg?alt=media&token=2706a3b4-425b-415d-b17a-735c9ba2bfdc",
-    imageAlt: "DingDing — homestyle food delivery in Gurgaon",
-    links: [
-      {
-        label: "Google Play",
-        url: "https://play.google.com/store/apps/details?id=com.dingding.app",
-      },
-      {
-        label: "App Store",
-        url: "https://apps.apple.com/in/app/dingding-daily/id6749398767",
-      },
+    highlights: [
+      "Owned end-to-end manual QA — test case design, regression testing, and release sign-off — for a product scaling to 500–600 daily active users and 1 lakh+ processed orders.",
+      "Identified 500+ bugs across testing cycles, including critical issues affecting order accuracy, payment flow, and app stability.",
+      "Executed API testing via Postman and frontend debugging with browser DevTools, validating backend responses to capture 15% more data consistency issues before production.",
+      "Leveraged AI tools like Cursor to build automation suites for happy path and business operations using Selenium WebDriver and Appium, reducing regression testing time by 30%.",
     ],
   },
   {
-    id: "elevnrooms",
-    title: "Elevnrooms",
-    subtitle: "Rental lead generation for Gurgaon brokers",
-    problem:
-      "Property brokers in Gurgaon needed a steady stream of qualified rental leads — but paid ads were expensive and most listing sites diluted intent.",
-    solution:
-      "Launched a focused rental discovery platform that captures high-intent leads and routes them directly to brokers. Drove traffic through organic channels where renters already search.",
-    role: "Product & growth — product design, landing pages, lead capture flow, and distribution via Reddit and Facebook communities.",
-    outcome: [
-      "Live lead-gen funnel serving Gurgaon brokers",
-      "Organic traffic from Reddit & Facebook",
-      "Qualified renter inquiries captured daily",
+    id: "z1tech",
+    title: "Junior Analyst I – QA",
+    company: "Z1 Tech",
+    period: "Jul 2024 – Jun 2025",
+    location: "Gurugram, IN",
+    highlights: [
+      "Manually tested frontend and backend panels for 4+ ad tech products including ad players and banner ads, ensuring 100% feature alignment with design specs.",
+      "Identified and tracked 700+ bugs and usability issues, helping improve product quality, reliability, and user experience.",
+      "Designed and executed 100+ test cases and regression suites, validating programmatic ads, VAST/VPAID, and GAM inventory.",
+      "Used Postman for API testing and frontend debugging with browser DevTools, increasing overall test coverage by 25% across core system integration points.",
     ],
-    learned:
-      "Distribution is half the product. The best MVP is one that meets users where they already are — not one with the most features.",
-    imageFit: "contain",
-    image:
-      "https://firebasestorage.googleapis.com/v0/b/dingding-40c71.firebasestorage.app/o/WhatsApp%20Image%202026-06-14%20at%2021.25.20.jpeg?alt=media&token=f308a6db-a92a-40d6-9ec7-9e4606111231",
-    imageAlt: "Elevnrooms landing page for Gurgaon room rentals",
-    links: [{ label: "Visit site", url: "https://elevnrooms.vercel.app/" }],
-  },
-  {
-    id: "furhood",
-    title: "Furhood",
-    subtitle: "Premium pet food delivery",
-    problem:
-      "Pet owners in premium Gurgaon neighborhoods needed reliable pet food delivery — but existing options lacked convenience and predictable replenishment.",
-    solution:
-      "Built an ecommerce experience with a predictive refill model so pet owners never run out. Validated demand in a hyperlocal niche before scaling.",
-    role: "Product builder — market research, MVP development, payment integration, and go-to-market for a premium local audience.",
-    outcome: [
-      "End-to-end ecommerce flow live",
-      "Payment processing via Razorpay",
-      "Hyperlocal targeting for DLF / Golf Course Road",
-    ],
-    learned:
-      "Niche beats broad at early stage. A tight geographic focus lets you learn faster and talk to every customer personally.",
-    imageFit: "contain",
-    image:
-      "https://firebasestorage.googleapis.com/v0/b/dingding-40c71.firebasestorage.app/o/WhatsApp%20Image%202026-06-14%20at%2021.27.52.jpeg?alt=media&token=9f82ce3c-4360-4e70-bd61-f1d7fc573363",
-    imageAlt: "Furhood pet food delivery landing page",
-    links: [{ label: "Visit site", url: "https://furhood.vercel.app/" }],
-  },
-  {
-    id: "dincharya",
-    title: "Dincharya",
-    subtitle: "Personal operations system",
-    problem:
-      "Running multiple products solo meant constant context-switching — tasks, priorities, and follow-ups were scattered across notes and memory.",
-    solution:
-      "Built a personal daily operations tool to structure routines, track priorities, and maintain execution discipline across parallel projects.",
-    role: "Solo builder — identified the workflow gap, designed the system, and shipped it for my own daily use.",
-    outcome: [
-      "Daily use across all active projects",
-      "Reduced missed follow-ups and context loss",
-      "Proof of building tools to solve real workflow problems",
-    ],
-    learned:
-      "The best internal tools come from your own pain. If you need it to operate, build it — dogfood everything.",
-    imageFit: "contain",
-    image:
-      "https://firebasestorage.googleapis.com/v0/b/dingding-40c71.firebasestorage.app/o/WhatsApp%20Image%202026-06-14%20at%2021.29.35.jpeg?alt=media&token=8030ad3e-6c73-4781-bba8-bf0984d25bb0",
-    imageAlt: "Dincharya daily operations tracker",
-    links: [{ label: "Visit site", url: "https://dincharya-iota.vercel.app/" }],
   },
 ];
 
-export interface JourneyMilestone {
-  period: string;
-  title: string;
-  description: string;
-  highlight?: string;
+export interface SkillCategory {
+  category: string;
+  skills: string[];
 }
 
-export const journey: JourneyMilestone[] = [
+export const skillCategories: SkillCategory[] = [
   {
-    period: "2024",
-    title: "QA & Product Testing",
-    description:
-      "Started in quality assurance — learning to break products, document edge cases, and think from the user's perspective. Built a foundation in rigor, attention to detail, and shipping quality.",
-    highlight: "Quality mindset",
+    category: "Testing",
+    skills: [
+      "Functional Testing",
+      "Regression Testing",
+      "Integration Testing",
+      "Test Plans",
+      "Test Cases",
+      "Bug Tracking",
+      "API Testing",
+    ],
   },
   {
-    period: "2025",
-    title: "First Products & Experiments",
-    description:
-      "Moved from testing others' products to building my own. Started running rapid experiments — real estate lead gen, niche ecommerce, internal tools — learning what works by shipping, not planning.",
-    highlight: "Builder instinct",
+    category: "Tools",
+    skills: [
+      "Selenium WebDriver",
+      "Appium",
+      "Playwright",
+      "Postman",
+      "Jira",
+      "TestRail",
+      "Bugzilla",
+      "Git & GitHub",
+    ],
   },
   {
-    period: "2025 – May '26",
-    title: "DingDing — Live Operations",
-    description:
-      "Launched and operated a live food delivery platform. Acquired users, managed supply (home cooks), processed 1.5L+ orders, handled customer issues, and iterated based on real feedback every day.",
-    highlight: "Hands-on product work",
+    category: "Technical",
+    skills: [
+      "Python",
+      "SQL",
+      "GenAI / Cursor",
+      "Agile / Scrum",
+      "Kanban",
+    ],
   },
   {
-    period: "2025 – 2026",
-    title: "AI-Powered Execution",
-    description:
-      "Adopted AI tools (Cursor, Claude, ChatGPT) to compress build cycles from weeks to days. Shipped multiple MVPs — proving that one person with the right tools can move like a small team.",
-    highlight: "10x speed",
+    category: "Analytics",
+    skills: [
+      "Excel",
+      "Google Sheets",
+      "KPI Tracking",
+      "Data Analysis",
+    ],
+  },
+];
+
+export interface Education {
+  degree: string;
+  institution: string;
+  period: string;
+  score: string;
+}
+
+export const education: Education[] = [
+  {
+    degree: "B.Tech in Computer Science",
+    institution: "Galgotias University",
+    period: "2020 – 2024",
+    score: "CGPA: 8.7",
   },
   {
-    period: "Now",
-    title: "What's Next",
-    description:
-      "Ready to bring hands-on experience to a team building something meaningful — owning problems, talking to users, and shipping what matters, wherever the role takes me.",
-    highlight: "Next chapter",
+    degree: "12th Boards",
+    institution: "Aatmdeep Vidyalaya",
+    period: "2019 – 2020",
+    score: "85.2%",
+  },
+  {
+    degree: "10th Boards",
+    institution: "St. Joseph's School",
+    period: "2017 – 2018",
+    score: "81.3%",
   },
 ];
 
 export interface Strength {
-  icon: "brain" | "users" | "zap" | "sparkles" | "shield" | "message" | "compass";
+  icon: "bug" | "clipboard" | "zap" | "bot" | "shield" | "users" | "search";
   title: string;
   description: string;
 }
 
 export const strengths: Strength[] = [
   {
-    icon: "brain",
-    title: "Product Thinking",
+    icon: "bug",
+    title: "Bug Hunter",
     description:
-      "I don't just build — I ask why. Every project starts with the problem, the user, and the simplest path to validation.",
+      "1,200+ bugs identified across web and mobile — from critical payment failures to subtle UI edge cases others miss.",
   },
   {
-    icon: "users",
-    title: "User Understanding",
+    icon: "clipboard",
+    title: "Test Planning",
     description:
-      "I've talked to hundreds of customers across food delivery, rentals, and ecommerce. Real conversations, not survey data.",
+      "Skilled at writing test plans, designing test cases, and building regression suites that cover real user flows.",
   },
   {
     icon: "zap",
-    title: "Rapid Execution",
+    title: "Automation",
     description:
-      "Idea to live product in days, not months. I move fast, ship early, and iterate based on what users actually do.",
+      "Built automation suites with Selenium, Appium, and Playwright — reducing regression testing time by 30%.",
   },
   {
-    icon: "sparkles",
-    title: "AI-Powered MVPs",
+    icon: "bot",
+    title: "AI-Assisted QA",
     description:
-      "Cursor, Claude, ChatGPT, Supabase, Firebase — I use modern tools to prototype, validate, and ship without waiting on long build cycles.",
+      "Use Cursor and GenAI tools to accelerate test case generation, automation scripting, and edge case discovery.",
   },
   {
     icon: "shield",
-    title: "Quality & Testing Mindset",
+    title: "Release Sign-Off",
     description:
-      "QA background means I catch what others miss. I test ruthlessly before shipping and monitor closely after launch.",
+      "Owned release sign-off for a live product processing 1 lakh+ orders — nothing ships without thorough validation.",
   },
   {
-    icon: "message",
-    title: "Customer Conversations",
+    icon: "search",
+    title: "API & Integration Testing",
     description:
-      "Comfortable on support calls, user interviews, and feedback loops. I believe the best product insights come from direct contact.",
-  },
-  {
-    icon: "compass",
-    title: "Cross-Functional Execution",
-    description:
-      "I've worked across product, growth, support, and QA. I thrive where the work is ambiguous and the impact is real.",
-  },
-];
-
-export interface RoleFit {
-  role: string;
-  description: string;
-  mappings: string[];
-}
-
-export const roleFit: RoleFit[] = [
-  {
-    role: "Product Management",
-    description:
-      "I define problems, prioritize ruthlessly, and ship products that solve real user needs — backed by live products, real users, and measurable outcomes.",
-    mappings: [
-      "Owned product end-to-end on DingDing",
-      "Ran user research through daily customer conversations",
-      "Iterated based on retention, not vanity metrics",
-    ],
-  },
-  {
-    role: "Founder's Office",
-    description:
-      "I've operated as a founder's right hand — making daily decisions, running live ops, and executing across functions without waiting for a playbook.",
-    mappings: [
-      "Processed 1.5L+ orders and managed day-to-day operations",
-      "Made product, growth, and ops decisions independently",
-      "Comfortable with ambiguity and wearing multiple hats",
-    ],
-  },
-  {
-    role: "Operations & Growth",
-    description:
-      "I understand the full loop — from scoping and launch to distribution, monitoring, and iteration based on what users actually do.",
-    mappings: [
-      "Generated 1000+ leads through organic channels",
-      "Built 4 live products across different verticals",
-      "QA background with a rigorous testing discipline",
-    ],
+      "Postman for API validation, DevTools for frontend debugging — increased test coverage by 25% at Z1 Tech.",
   },
 ];
 
 export const navLinks = [
   { href: "#impact", label: "Impact" },
-  { href: "#projects", label: "Projects" },
-  { href: "#journey", label: "Journey" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#why-me", label: "Why Me" },
-  { href: "#fit", label: "Fit" },
   { href: "#contact", label: "Contact" },
 ];
 
 export const contact = {
+  name: "Abhinav Shukla",
   email: "imabhinavxs@gmail.com",
+  phone: "+91 8376819795",
   whatsapp: "https://wa.me/918376819795",
-  resume: "/resume.pdf",
+  linkedin: "https://linkedin.com/in/imabhinavxs",
+  location: "Gurugram, India",
 };
+
+export const summary =
+  "QA Engineer with 1.5 years of experience in manual and automation testing across web and mobile. Skilled at writing test plans, finding edge cases, and collaborating with dev teams to ship bug-free software.";

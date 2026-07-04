@@ -61,7 +61,7 @@ export default function Navbar() {
           }}
           className="font-display text-lg font-bold tracking-tight text-on-surface sm:text-xl"
         >
-          Abhinav
+          Abhinav Shukla
         </a>
 
         <nav className="hidden items-center gap-7 lg:flex">

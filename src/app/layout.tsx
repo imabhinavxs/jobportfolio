@@ -16,9 +16,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Abhinav — Product Builder & Operator",
+  title: "Abhinav Shukla — QA Engineer",
   description:
-    "I turn ideas into live products and real user feedback. 4 products launched, 1.5L+ orders processed, 400+ active users. Open to high-impact roles across product, operations, and strategy.",
+    "QA Engineer with 1.5 years of experience in manual and automation testing across web and mobile. 1,200+ bugs identified, 100+ test cases written. Selenium, Appium, Playwright, Postman.",
 };
 
 export default function RootLayout({

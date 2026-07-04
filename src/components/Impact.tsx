@@ -14,8 +14,8 @@ export default function Impact() {
       <div className="mx-auto max-w-container">
         <SectionHeader
           label="Impact"
-          title="Outcomes, not outputs"
-          description="I measure success by what shipped, who used it, and what changed — not by tools or tech stacks."
+          title="Numbers that matter in QA"
+          description="Real metrics from real testing cycles — not vanity stats."
         />
 
         <StaggerGrid

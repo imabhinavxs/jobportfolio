@@ -1,8 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, ArrowUpRight } from "lucide-react";
-import { fadeInUpTransition, fadeInUpView, tapScale, useMotionSafe, viewportOnce } from "@/lib/motion";
+import { Mail, MessageCircle, Linkedin, ArrowUpRight } from "lucide-react";
+import {
+  fadeInUpTransition,
+  fadeInUpView,
+  tapScale,
+  useMotionSafe,
+  viewportOnce,
+} from "@/lib/motion";
 import { contact } from "@/lib/data";
 
 export default function Contact() {
@@ -44,15 +50,15 @@ export default function Contact() {
             transition={transition}
             className="font-display text-3xl font-bold text-on-surface sm:text-4xl lg:text-5xl"
           >
-            Let&apos;s build something together
+            Let&apos;s talk quality
           </motion.h2>
           <motion.p
             variants={fadeInUpView}
             transition={transition}
             className="mt-5 text-base leading-relaxed text-on-surface-variant sm:text-lg"
           >
-            Building something and need someone who can think in products,
-            execute fast, and own outcomes? I&apos;d love to hear from you.
+            Looking for a QA Engineer who tests thoroughly, communicates clearly,
+            and ships with confidence? I&apos;d love to connect.
           </motion.p>
 
           <motion.div
@@ -83,6 +89,18 @@ export default function Contact() {
               <MessageCircle className="h-5 w-5" />
               WhatsApp
             </motion.a>
+            <motion.a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={tapScale}
+              transition={fadeInUpTransition}
+              className="inline-flex items-center justify-center gap-3 rounded-lg border border-outline-variant px-8 py-4 text-sm font-bold text-on-surface hover:border-accent/30 hover:bg-white/5 sm:text-base"
+            >
+              <Linkedin className="h-5 w-5" />
+              LinkedIn
+            </motion.a>
           </motion.div>
 
           <motion.p
@@ -90,7 +108,7 @@ export default function Contact() {
             transition={transition}
             className="mt-8 text-sm text-outline"
           >
-            {contact.email} · Gurugram, India
+            {contact.email} · {contact.phone} · {contact.location}
           </motion.p>
         </motion.div>
       </div>

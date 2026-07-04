@@ -9,10 +9,10 @@ export default function Footer() {
       <footer className="border-t border-white/5 bg-surface-container-lowest py-12 sm:py-16">
         <div className="mx-auto flex max-w-container flex-col items-center justify-center gap-3 px-5 sm:px-gutter">
           <div className="font-display text-sm font-bold text-on-surface">
-            Abhinav
+            {contact.name}
           </div>
           <p className="text-center text-sm text-on-surface-variant">
-            Product · Operator · Builder
+            QA Engineer · Manual & Automation Testing
           </p>
           <a
             href={`mailto:${contact.email}`}
@@ -21,7 +21,7 @@ export default function Footer() {
             {contact.email}
           </a>
           <p className="text-center text-xs text-outline">
-            © {new Date().getFullYear()} Abhinav
+            © {new Date().getFullYear()} {contact.name}
           </p>
         </div>
       </footer>
