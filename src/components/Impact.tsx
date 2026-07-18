@@ -14,12 +14,12 @@ export default function Impact() {
       <div className="mx-auto max-w-container">
         <SectionHeader
           label="Impact"
-          title="Numbers that matter in QA"
-          description="Real metrics from real testing cycles — not vanity stats."
+          title="Outcomes from the field"
+          description="Real numbers from building, operating, and growing initiatives from zero to live."
         />
 
         <StaggerGrid
-          className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-5"
+          className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:gap-5"
           stagger={0.07}
         >
           {impactMetrics.map((metric) => (

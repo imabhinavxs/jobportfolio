@@ -12,7 +12,7 @@ export default function Footer() {
             {contact.name}
           </div>
           <p className="text-center text-sm text-on-surface-variant">
-            QA Engineer · Manual & Automation Testing
+            Founder&apos;s Office · Operations · 0→1 Builder
           </p>
           <a
             href={`mailto:${contact.email}`}

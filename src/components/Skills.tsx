@@ -13,12 +13,12 @@ export default function Skills() {
       <div className="mx-auto max-w-container">
         <SectionHeader
           label="Skills"
-          title="Testing toolkit"
-          description="Manual and automation testing across web, mobile, and API — with the tools to back it up."
+          title="How I get work done"
+          description="Strategy, operations, execution, and analytics — with the tools to move fast."
         />
 
         <StaggerGrid
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 lg:gap-6"
           stagger={0.08}
         >
           {skillCategories.map((group) => (

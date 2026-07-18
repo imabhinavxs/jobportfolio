@@ -9,40 +9,37 @@ export interface Experience {
 }
 
 export const impactMetrics = [
-  { value: "1,200+", label: "Bugs Identified", detail: "Across all testing cycles" },
-  { value: "100+", label: "Test Cases Written", detail: "Regression & integration suites" },
-  { value: "1.5", label: "Years Experience", detail: "Manual & automation QA" },
-  { value: "30%", label: "Time Saved", detail: "Via automation suites" },
-  { value: "1L+", label: "Orders Tested", detail: "Live production scale" },
-  { value: "25%", label: "Coverage Increase", detail: "API & integration testing" },
+  { value: "150k+", label: "Orders Processed", detail: "DingDing platform" },
+  { value: "1,000+", label: "Leads Delivered", detail: "Real estate brokers" },
+  { value: "0→1", label: "Businesses Built", detail: "From idea to live ops" },
+  { value: "1+", label: "Years Ops", detail: "Startup & product work" },
 ];
 
 export const experience: Experience[] = [
   {
-    id: "bento",
-    title: "QA Engineer",
-    company: "Bento Kaisaki Pvt Ltd (Freelance)",
-    period: "Jun 2025 – Jun 2026",
+    id: "freelance",
+    title: "Independent Builder & Operator",
+    company: "Freelance",
+    period: "Jun 2025 – Present",
     location: "Gurugram, IN",
     featured: true,
     highlights: [
-      "Owned end-to-end manual QA — test case design, regression testing, and release sign-off — for a product scaling to 500–600 daily active users and 1 lakh+ processed orders.",
-      "Identified 500+ bugs across testing cycles, including critical issues affecting order accuracy, payment flow, and app stability.",
-      "Executed API testing via Postman and frontend debugging with browser DevTools, validating backend responses to capture 15% more data consistency issues before production.",
-      "Leveraged AI tools like Cursor to build automation suites for happy path and business operations using Selenium WebDriver and Appium, reducing regression testing time by 30%.",
+      "Built and launched DingDing, a hyperlocal food delivery business from 0→1, leading market research, product development, customer acquisition, operations, and customer support.",
+      "Leveraged AI-assisted development to build and deploy the mobile application, enabling the business to process 150k+ orders through the platform.",
+      "Analyzed customer feedback and operational bottlenecks to improve order fulfillment and enhance user experience across the platform.",
+      "Developed a Reddit-based lead discovery system that identified high-intent rental prospects and delivered 1,000+ qualified leads to real estate brokers.",
     ],
   },
   {
     id: "z1tech",
-    title: "Junior Analyst I – QA",
+    title: "QA Engineer",
     company: "Z1 Tech",
     period: "Jul 2024 – Jun 2025",
     location: "Gurugram, IN",
     highlights: [
-      "Manually tested frontend and backend panels for 4+ ad tech products including ad players and banner ads, ensuring 100% feature alignment with design specs.",
-      "Identified and tracked 700+ bugs and usability issues, helping improve product quality, reliability, and user experience.",
-      "Designed and executed 100+ test cases and regression suites, validating programmatic ads, VAST/VPAID, and GAM inventory.",
-      "Used Postman for API testing and frontend debugging with browser DevTools, increasing overall test coverage by 25% across core system integration points.",
+      "Served as a key point of contact between Support, Sales, Product, and Engineering teams, facilitating issue resolution and ensuring smooth cross-functional collaboration.",
+      "Collaborated with product and engineering teams to validate new features and support stable product releases.",
+      "Designed and executed test scenarios across critical user journeys, identifying issues prior to production deployment.",
     ],
   },
 ];
@@ -54,47 +51,45 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "Testing",
+    category: "Strategy",
     skills: [
-      "Functional Testing",
-      "Regression Testing",
-      "Integration Testing",
-      "Test Plans",
-      "Test Cases",
-      "Bug Tracking",
-      "API Testing",
+      "Business Strategy",
+      "Market Research",
+      "Competitive Analysis",
+      "GTM Strategy",
     ],
   },
   {
-    category: "Tools",
+    category: "Operations",
     skills: [
-      "Selenium WebDriver",
-      "Appium",
-      "Playwright",
-      "Postman",
-      "Jira",
-      "TestRail",
-      "Bugzilla",
-      "Git & GitHub",
+      "Business Operations",
+      "Process Optimization",
+      "Project Management",
+      "Program Management",
     ],
   },
   {
-    category: "Technical",
+    category: "Execution",
     skills: [
-      "Python",
-      "SQL",
-      "GenAI / Cursor",
-      "Agile / Scrum",
-      "Kanban",
+      "Stakeholder Management",
+      "Cross-functional Collaboration",
+      "Problem Solving",
+      "Initiative Ownership",
     ],
   },
   {
     category: "Analytics",
+    skills: ["Data Analysis", "KPI Tracking", "Business Metrics"],
+  },
+  {
+    category: "Tools",
     skills: [
       "Excel",
       "Google Sheets",
-      "KPI Tracking",
-      "Data Analysis",
+      "Notion",
+      "Figma",
+      "Jira",
+      "AI Tools",
     ],
   },
 ];
@@ -117,58 +112,58 @@ export const education: Education[] = [
     degree: "12th Boards",
     institution: "Aatmdeep Vidyalaya",
     period: "2019 – 2020",
-    score: "85.2%",
+    score: "Percentage: 85.2",
   },
   {
     degree: "10th Boards",
     institution: "St. Joseph's School",
     period: "2017 – 2018",
-    score: "81.3%",
+    score: "Percentage: 81.3",
   },
 ];
 
 export interface Strength {
-  icon: "bug" | "clipboard" | "zap" | "bot" | "shield" | "users" | "search";
+  icon: "rocket" | "target" | "users" | "chart" | "zap" | "compass";
   title: string;
   description: string;
 }
 
 export const strengths: Strength[] = [
   {
-    icon: "bug",
-    title: "Bug Hunter",
+    icon: "rocket",
+    title: "0→1 Execution",
     description:
-      "1,200+ bugs identified across web and mobile — from critical payment failures to subtle UI edge cases others miss.",
+      "Built DingDing from scratch — market research, product, acquisition, ops, and support — to 150k+ orders on the platform.",
   },
   {
-    icon: "clipboard",
-    title: "Test Planning",
+    icon: "target",
+    title: "Growth & Distribution",
     description:
-      "Skilled at writing test plans, designing test cases, and building regression suites that cover real user flows.",
+      "Built a Reddit-based lead system that delivered 1,000+ qualified rental leads to real estate brokers.",
+  },
+  {
+    icon: "users",
+    title: "Cross-Functional Ops",
+    description:
+      "Bridged Support, Sales, Product, and Engineering at Z1 Tech — resolving issues and keeping releases stable.",
+  },
+  {
+    icon: "chart",
+    title: "Data-Driven Decisions",
+    description:
+      "Analyze customer feedback, operational bottlenecks, and business metrics to improve fulfillment and UX.",
   },
   {
     icon: "zap",
-    title: "Automation",
+    title: "AI-Assisted Building",
     description:
-      "Built automation suites with Selenium, Appium, and Playwright — reducing regression testing time by 30%.",
+      "Use AI tools to ship faster — from mobile apps to internal systems — without waiting on large teams.",
   },
   {
-    icon: "bot",
-    title: "AI-Assisted QA",
+    icon: "compass",
+    title: "Initiative Ownership",
     description:
-      "Use Cursor and GenAI tools to accelerate test case generation, automation scripting, and edge case discovery.",
-  },
-  {
-    icon: "shield",
-    title: "Release Sign-Off",
-    description:
-      "Owned release sign-off for a live product processing 1 lakh+ orders — nothing ships without thorough validation.",
-  },
-  {
-    icon: "search",
-    title: "API & Integration Testing",
-    description:
-      "Postman for API validation, DevTools for frontend debugging — increased test coverage by 25% at Z1 Tech.",
+      "Comfortable owning ambiguous problems end-to-end — strategy, execution, and follow-through.",
   },
 ];
 
@@ -184,11 +179,12 @@ export const navLinks = [
 export const contact = {
   name: "Abhinav Shukla",
   email: "imabhinavxs@gmail.com",
-  phone: "+91 8376819795",
+  phone: "+918376819795",
   whatsapp: "https://wa.me/918376819795",
   linkedin: "https://linkedin.com/in/imabhinavxs",
-  location: "Gurugram, India",
+  website: "https://www.imabhinavxs.netlify.app",
+  location: "India",
 };
 
 export const summary =
-  "QA Engineer with 1.5 years of experience in manual and automation testing across web and mobile. Skilled at writing test plans, finding edge cases, and collaborating with dev teams to ship bug-free software.";
+  "Founder's Office and Operations professional with experience building and scaling startup initiatives from 0 to 1 across product execution, growth, and business operations.";

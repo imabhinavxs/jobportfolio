@@ -8,7 +8,7 @@ import {
   tapScale,
   useMotionSafe,
 } from "@/lib/motion";
-import { summary } from "@/lib/data";
+import { contact, summary } from "@/lib/data";
 
 export default function Hero() {
   const { animateInitial, transition } = useMotionSafe();
@@ -57,9 +57,9 @@ export default function Hero() {
             transition={transition}
             className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-on-background sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            QA Engineer.{" "}
-            <span className="text-accent">Bug Hunter.</span>{" "}
-            Quality Advocate.
+            Founder&apos;s Office.{" "}
+            <span className="text-accent">Operations.</span>{" "}
+            0→1 Builder.
           </motion.h1>
 
           <motion.p
@@ -100,9 +100,25 @@ export default function Hero() {
           <motion.p
             variants={fadeInUp}
             transition={transition}
-            className="text-sm text-on-surface-variant"
+            className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm text-on-surface-variant"
           >
-            Gurugram, India · Open to relocate
+            <span>{contact.location}</span>
+            <span className="text-outline">·</span>
+            <a
+              href={`mailto:${contact.email}`}
+              className="transition-colors hover:text-accent"
+            >
+              {contact.email}
+            </a>
+            <span className="text-outline">·</span>
+            <a
+              href={contact.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-accent"
+            >
+              LinkedIn
+            </a>
           </motion.p>
         </motion.div>
       </div>

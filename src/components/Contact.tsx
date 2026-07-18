@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, Linkedin, ArrowUpRight } from "lucide-react";
+import { Mail, MessageCircle, Linkedin, ArrowUpRight, Globe } from "lucide-react";
 import {
   fadeInUpTransition,
   fadeInUpView,
@@ -50,21 +50,21 @@ export default function Contact() {
             transition={transition}
             className="font-display text-3xl font-bold text-on-surface sm:text-4xl lg:text-5xl"
           >
-            Let&apos;s talk quality
+            Let&apos;s work together
           </motion.h2>
           <motion.p
             variants={fadeInUpView}
             transition={transition}
             className="mt-5 text-base leading-relaxed text-on-surface-variant sm:text-lg"
           >
-            Looking for a QA Engineer who tests thoroughly, communicates clearly,
-            and ships with confidence? I&apos;d love to connect.
+            Looking for a Founder&apos;s Office or Operations hire who can own
+            0→1 initiatives end to end? I&apos;d love to connect.
           </motion.p>
 
           <motion.div
             variants={fadeInUpView}
             transition={transition}
-            className="mt-10 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4"
+            className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-4"
           >
             <motion.a
               href={`mailto:${contact.email}`}
@@ -101,6 +101,18 @@ export default function Contact() {
               <Linkedin className="h-5 w-5" />
               LinkedIn
             </motion.a>
+            <motion.a
+              href={contact.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={tapScale}
+              transition={fadeInUpTransition}
+              className="inline-flex items-center justify-center gap-3 rounded-lg border border-outline-variant px-8 py-4 text-sm font-bold text-on-surface hover:border-accent/30 hover:bg-white/5 sm:text-base"
+            >
+              <Globe className="h-5 w-5" />
+              Portfolio
+            </motion.a>
           </motion.div>
 
           <motion.p
@@ -108,7 +120,7 @@ export default function Contact() {
             transition={transition}
             className="mt-8 text-sm text-outline"
           >
-            {contact.email} · {contact.phone} · {contact.location}
+            {contact.phone} · {contact.email} · {contact.location}
           </motion.p>
         </motion.div>
       </div>

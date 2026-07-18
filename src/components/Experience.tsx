@@ -2,14 +2,12 @@
 
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
-import { fadeInUpTransition, useMotionSafe } from "@/lib/motion";
+import { fadeInUpTransition } from "@/lib/motion";
 import { experience } from "@/lib/data";
 import SectionHeader from "./SectionHeader";
 import { StaggerGrid, StaggerItemStatic } from "./StaggerGrid";
 
 export default function Experience() {
-  const { transition } = useMotionSafe();
-
   return (
     <section
       id="experience"
@@ -18,8 +16,8 @@ export default function Experience() {
       <div className="mx-auto max-w-container">
         <SectionHeader
           label="Experience"
-          title="Where I've tested"
-          description="Hands-on QA across live production apps and ad tech platforms — manual testing, automation, and release sign-off."
+          title="Where I've operated"
+          description="From 0→1 startup building to cross-functional QA — owning outcomes across product, growth, and operations."
         />
 
         <StaggerGrid className="space-y-6" stagger={0.12}>
@@ -53,7 +51,7 @@ export default function Experience() {
                       </p>
                     </div>
                   </div>
-                  <div className="text-right text-sm text-on-surface-variant">
+                  <div className="text-left text-sm text-on-surface-variant sm:text-right">
                     <p>{job.period}</p>
                     <p className="mt-0.5">{job.location}</p>
                   </div>
